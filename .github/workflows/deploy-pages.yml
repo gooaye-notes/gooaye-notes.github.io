@@ -4,12 +4,29 @@ on:
   push:
     branches: ['main']
   schedule:
-    # 每日台灣時間 08:00 (UTC 00:00) 自動重新建置發佈
-    - cron: '0 0 * * *'
+    # 每 6 小時自動檢查 @Gooaye 官方頻道新影片並重新發佈
+    - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      youtube_url:
+        description: '（選填）手動新增/更新的 YouTube 影片連結或 Video ID（留空則自動檢查頻道最新影片）'
+        required: false
+        type: string
+      episode_code:
+        description: '（選填）集數代號，例如 EP723'
+        required: false
+        type: string
+      published_date:
+        description: '（選填）發布日期 YYYY-MM-DD'
+        required: false
+        type: string
+      transcript_text:
+        description: '（選填）該集節目逐字稿或重點筆記，交由 AI 萃取個股觀點'
+        required: false
+        type: string
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,6 +49,29 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Auto-sync new episodes or analyze manual transcript
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          AI_PROVIDER: ${{ secrets.AI_PROVIDER }}
+          INPUT_YOUTUBE_URL: ${{ inputs.youtube_url }}
+          INPUT_EPISODE_CODE: ${{ inputs.episode_code }}
+          INPUT_PUBLISHED_DATE: ${{ inputs.published_date }}
+          INPUT_TRANSCRIPT_TEXT: ${{ inputs.transcript_text }}
+        run: npm run sync:ci
+
+      - name: Commit updated episodes.json if changed
+        run: |
+          if ! git diff --quiet src/data/episodes.json; then
+            git config user.name "gooaye-bot[bot]"
+            git config user.email "gooaye-bot@users.noreply.github.com"
+            git add src/data/episodes.json
+            git commit -m "chore(data): auto-sync Gooaye episodes [skip ci]"
+            git push
+          fi
 
       - name: Build static site for GitHub Pages
         shell: bash

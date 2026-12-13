@@ -10,6 +10,7 @@
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "seed": "npx tsx src/lib/seed.ts",
+    "sync:ci": "tsx scripts/sync-ci.ts",
     "test": "node --test --import tsx tests/*.test.ts"
   },
   "dependencies": {
