@@ -50,6 +50,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install yt-dlp for audio-direct AI transcription
+        run: |
+          python3 -m pip install --quiet --upgrade yt-dlp
+
       - name: Auto-sync new episodes or analyze manual transcript
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

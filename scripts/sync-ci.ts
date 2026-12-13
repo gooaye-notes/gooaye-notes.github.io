@@ -4,11 +4,17 @@
  * - 手動模式（workflow_dispatch）：接收使用者在 GitHub 網頁填入的影片連結與筆記/逐字稿 -> 呼叫 AI 萃取並寫入 episodes.json
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import type { AppSettings } from '../src/lib/types';
 import type { SeedEpisodeData } from '../src/data/initial-episodes';
 import { extractEpisodeCode, extractVideoId, fetchChannelRss, fetchYouTubeCaptions } from '../src/lib/youtube';
-import { extractMentionsWithAi, hasConfiguredAiKey } from '../src/lib/ai-extractor';
+import {
+  extractMentionsFromAudioWithGemini,
+  extractMentionsWithAi,
+  hasConfiguredAiKey,
+} from '../src/lib/ai-extractor';
 
 const EPISODES_PATH = path.resolve(import.meta.dirname, '..', 'src', 'data', 'episodes.json');
 
@@ -131,6 +137,42 @@ async function runManualImport(episodes: SeedEpisodeData[], settings: AppSetting
   return false;
 }
 
+/**
+ * 嘗試使用 yt-dlp 下載低碼率純音訊，供 Gemini 原生聽原聲解析（解決無 YouTube 字幕問題）
+ */
+function tryDownloadAudio(videoId: string): { filePath: string; mimeType: string } | null {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gooaye-audio-'));
+  const outTemplate = path.join(tmpDir, `${videoId}.%(ext)s`);
+  try {
+    execFileSync(
+      'yt-dlp',
+      [
+        '-f',
+        'worstaudio[ext=m4a]/bestaudio[ext=m4a]/bestaudio',
+        '--no-playlist',
+        '-o',
+        outTemplate,
+        `https://www.youtube.com/watch?v=${videoId}`,
+      ],
+      { stdio: 'pipe', timeout: 120000 }
+    );
+    const files = fs.readdirSync(tmpDir);
+    if (!files.length) return null;
+    const audioFile = path.join(tmpDir, files[0]);
+    const ext = path.extname(audioFile).toLowerCase();
+    const mimeType =
+      ext === '.m4a' || ext === '.mp4'
+        ? 'audio/mp4'
+        : ext === '.webm' || ext === '.opus'
+        ? 'audio/webm'
+        : 'audio/mpeg';
+    return { filePath: audioFile, mimeType };
+  } catch {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    return null;
+  }
+}
+
 async function runRssSync(episodes: SeedEpisodeData[], settings: AppSettings): Promise<boolean> {
   console.log(`[sync-ci] 檢查頻道 ${settings.youtube_channel_id} 最新影片...`);
   let rssVideos;
@@ -183,6 +225,45 @@ async function runRssSync(episodes: SeedEpisodeData[], settings: AppSettings): P
         continue;
       } catch (err) {
         console.warn(`[sync-ci] AI 萃取 ${v.episodeCode} 失敗:`, err instanceof Error ? err.message : err);
+      }
+    }
+
+    // 若無 YouTube 字幕但已設定 Gemini Key，改用 yt-dlp 下載音訊直接讓 Gemini 聽原聲萃取
+    if (!captions && settings.gemini_api_key.trim()) {
+      const audio = tryDownloadAudio(v.videoId);
+      if (audio) {
+        try {
+          console.log(`[sync-ci] 無字幕，改以 Gemini 音訊直聽萃取 ${v.episodeCode}...`);
+          const analysis = await extractMentionsFromAudioWithGemini(
+            { episodeCode: v.episodeCode, title: v.title, publishedDate: v.publishedDate },
+            audio.filePath,
+            audio.mimeType,
+            settings
+          );
+          const record: SeedEpisodeData = {
+            video_id: v.videoId,
+            episode_code: v.episodeCode,
+            title: v.title,
+            subtitle: analysis.subtitle,
+            published_at: v.publishedAt,
+            published_date: v.publishedDate,
+            duration_seconds: 3000,
+            summary: analysis.summary,
+            market_tone: analysis.market_tone,
+            mentions: analysis.mentions,
+          };
+          if (existingIdx >= 0) {
+            episodes[existingIdx] = record;
+          } else {
+            episodes.unshift(record);
+          }
+          changed = true;
+          continue;
+        } catch (err) {
+          console.warn(`[sync-ci] Gemini 音訊直聽 ${v.episodeCode} 失敗:`, err instanceof Error ? err.message : err);
+        } finally {
+          fs.rmSync(path.dirname(audio.filePath), { recursive: true, force: true });
+        }
       }
     }
 

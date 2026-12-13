@@ -185,6 +185,120 @@ ${transcriptText.slice(0, 48000)}
 }
 
 /**
+ * 呼叫 Gemini File API 上傳音訊並直接聽原聲萃取股票與時間戳（解決無 YouTube 字幕問題）
+ */
+export async function extractMentionsFromAudioWithGemini(
+  episodeMeta: { episodeCode: string; title: string; publishedDate: string },
+  audioFilePath: string,
+  mimeType: string,
+  settings: AppSettings
+): Promise<ExtractedEpisodeAnalysis> {
+  if (!settings.gemini_api_key.trim()) {
+    throw new Error('音訊直聽模式需要設定 GEMINI_API_KEY');
+  }
+
+  const fs = await import('node:fs');
+  const audioBuffer = fs.readFileSync(audioFilePath);
+  const apiKey = settings.gemini_api_key.trim();
+
+  // 1. 透過 Gemini Files API 上傳音訊檔案
+  const uploadRes = await fetch(
+    `https://generativelanguage.googleapis.com/upload/v1beta/files?uploadType=media&key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': mimeType,
+        'X-Goog-Upload-Protocol': 'raw',
+      },
+      body: audioBuffer,
+      signal: AbortSignal.timeout(180000),
+    }
+  );
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text();
+    throw new Error(`Gemini 音訊上傳失敗 (HTTP ${uploadRes.status}): ${errText.slice(0, 200)}`);
+  }
+
+  const uploadJson = (await uploadRes.json()) as { file?: { name?: string; uri?: string } };
+  const fileUri = uploadJson.file?.uri;
+  const fileName = uploadJson.file?.name;
+  if (!fileUri) {
+    throw new Error('Gemini 音訊上傳未回傳有效 fileUri');
+  }
+
+  try {
+    // 2. 等待檔案狀態就緒（大檔案偶爾需要幾秒 PROCESSING）
+    if (fileName) {
+      for (let i = 0; i < 12; i++) {
+        const metaRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/${fileName}?key=${encodeURIComponent(apiKey)}`,
+          { signal: AbortSignal.timeout(15000) }
+        );
+        if (metaRes.ok) {
+          const meta = (await metaRes.json()) as { state?: string };
+          if (meta.state === 'ACTIVE') break;
+          if (meta.state === 'FAILED') throw new Error('Gemini 音訊檔案處理失敗');
+        }
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+    }
+
+    // 3. 呼叫 Gemini 直接聽音訊並輸出結構化 JSON
+    const model = settings.gemini_model || 'gemini-2.5-flash';
+    const prompt = `集數：${episodeMeta.episodeCode}
+標題：${episodeMeta.title}
+發布日期：${episodeMeta.publishedDate}
+
+請仔細聆聽這整集《股癌 Gooaye》完整節目音訊，跳過業配廣告段落，精準萃取所有被討論到的個股（台股、美股）與重要產業族群、基本面邏輯、風險提醒、原話摘錄，以及大約提到的時間戳秒數（timestamp_seconds），並嚴格以繁體中文輸出單一合法 JSON。`;
+
+    const genRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { fileData: { mimeType, fileUri } },
+                { text: prompt },
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+          },
+        }),
+        signal: AbortSignal.timeout(180000),
+      }
+    );
+
+    if (!genRes.ok) {
+      const errBody = await genRes.text();
+      throw new Error(`Gemini 音訊分析失敗 (HTTP ${genRes.status}): ${errBody.slice(0, 200)}`);
+    }
+
+    const genJson = (await genRes.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const text = genJson.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error('Gemini 音訊分析未回傳有效內容');
+    return parseAiExtractionResponse(text);
+  } finally {
+    // 清理雲端暫存音訊檔
+    if (fileName) {
+      await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/${fileName}?key=${encodeURIComponent(apiKey)}`,
+        { method: 'DELETE' }
+      ).catch(() => {});
+    }
+  }
+}
+
+/**
  * 測試目前 AI 設定是否可正常連線
  */
 export async function testAiConnection(settings: AppSettings): Promise<{ ok: boolean; message: string }> {
