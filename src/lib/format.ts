@@ -115,11 +115,14 @@ export function formatShortDateTime(iso: string | null): string {
   if (!iso) return '尚未同步';
   try {
     const d = new Date(iso);
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const hh = String(d.getHours()).padStart(2, '0');
-    const mi = String(d.getMinutes()).padStart(2, '0');
+    if (Number.isNaN(d.getTime())) return iso.slice(0, 16);
+    // 固定使用台北時間 (UTC+8)，避免 GitHub Actions (UTC) 與瀏覽器時區不同產生 Hydration 不一致
+    const taipei = new Date(d.getTime() + 8 * 60 * 60 * 1000);
+    const yyyy = taipei.getUTCFullYear();
+    const mm = String(taipei.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(taipei.getUTCDate()).padStart(2, '0');
+    const hh = String(taipei.getUTCHours()).padStart(2, '0');
+    const mi = String(taipei.getUTCMinutes()).padStart(2, '0');
     return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
   } catch {
     return iso.slice(0, 16);
