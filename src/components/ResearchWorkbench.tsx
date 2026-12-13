@@ -472,7 +472,13 @@ export function ResearchWorkbench({
                 }`}
               />
               <span className="text-sm font-semibold text-[#171614]">
-                每 <span className="font-numeric">{scheduler.intervalHours}</span> 小時檢查
+                {isStaticMode ? (
+                  <>週三・六 18:05 追蹤</>
+                ) : (
+                  <>
+                    每 <span className="font-numeric">{scheduler.intervalHours}</span> 小時檢查
+                  </>
+                )}
               </span>
             </div>
             <div className="mt-1.5 font-numeric text-[11px] text-[#8A8479] whitespace-nowrap">
