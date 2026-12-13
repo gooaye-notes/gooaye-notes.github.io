@@ -1,0 +1,30 @@
+{
+  "name": "gooaye-stock-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "股癌 Gooaye 頻道股票基本面與觀點自動追蹤研究工作台",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "seed": "npx tsx src/lib/seed.ts",
+    "test": "node --test --import tsx tests/*.test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
