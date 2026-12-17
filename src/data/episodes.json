@@ -3,13 +3,122 @@
     "video_id": "AsiyspX1-YI",
     "episode_code": "EP723",
     "title": "EP723 | 🦴",
-    "subtitle": "最新發布集數（等待逐字稿或節目筆記解析）",
+    "subtitle": "從「做鏟子」轉向「用鏟子」：開源模型崛起、台股應用股稀缺與偽避風港警訊",
     "published_at": "2026-12-16T08:41:13+00:00",
     "published_date": "2026-12-16",
     "duration_seconds": 3000,
-    "summary": "已由 GitHub Actions 自動偵測並收錄最新影片，可點擊連結前往觀看，或於 Actions 手動貼入節目筆記由 AI 萃取個股觀點。",
+    "summary": "剖析台股破底無量反彈與中小型股「賣壓不大卻無買盤」的流動性困境，並將總經環境比照 2018–2019 年 Fed 轉向節奏。核心產業觀點指出市場風向正從「做鏟子（硬體供應鏈）」轉往「用鏟子（軟體與應用端）」，美股應用標的豐富更具信心，同時警告勿因恐慌盲目躲進資安或電信等偽避風港。",
     "market_tone": "震盪整理",
-    "mentions": []
+    "mentions": [
+      {
+        "symbol": "AMZN",
+        "display_code": "AMZN",
+        "name": "亞馬遜 Amazon",
+        "market": "US",
+        "sector": "雲端巨頭 CSP",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "力推開源模型路線獲 OpenRouter 實際用量數據印證，產業押注方向正確且具備長線優勢。",
+        "fundamentals_note": "從 OpenRouter 平台數據觀察，多數開發者與企業用量正加速流向開源模型，亞馬遜重押開源生態符合產業演進趨勢。",
+        "risk_note": "仍須留意整體美股總經利率預期與大型雲端商資本支出回收節奏。",
+        "quote_excerpt": "亞馬遜力推開源模型，從 OpenRouter 數據看多數用量都往開源跑，這在產業上是正確的押注。",
+        "tags": [
+          "開源模型",
+          "OpenRouter",
+          "正確押注"
+        ]
+      },
+      {
+        "symbol": "SECTOR:SOFTWARE",
+        "display_code": "軟體股",
+        "name": "美股 AI 軟體與 SaaS 族群",
+        "market": "SECTOR",
+        "sector": "雲端與企業軟體",
+        "stance": "bullish_fundamentals",
+        "conviction": 5,
+        "summary": "市場主線正從上游「做鏟子」轉向下游「用鏟子（軟體與應用）」，美股大型應用標的豐富，相對台股更具配置信心。",
+        "fundamentals_note": "隨開源模型降低推論成本、應用端加速落地，資金開始尋找受惠於 AI 普及的軟體與應用龍頭；台股缺乏大型軟體股，資金更易聚焦美股。",
+        "risk_note": "軟體板塊估值彈性大，操作仍須嚴控槓桿與部位風控。",
+        "quote_excerpt": "風向正從做鏟子轉向用鏟子，美股能選的應用端標的太多了，因此對美股相對更有信心。",
+        "tags": [
+          "用鏟子主線",
+          "美股優勢",
+          "應用落地"
+        ]
+      },
+      {
+        "symbol": "2330.TW",
+        "display_code": "2330",
+        "name": "台積電",
+        "market": "TW",
+        "sector": "晶圓代工",
+        "stance": "watch",
+        "conviction": 4,
+        "summary": "「做鏟子」硬體供應鏈產能無虞且基數龐大，若市場融資與籌碼問題解決仍有反攻機會，但須留意本益比上限可能受壓。",
+        "fundamentals_note": "先進製程與載板、記憶體等硬體鏈產能基本面並未崩壞，只是市場先前已提早反映一輪且伴隨部分訂單調整雜音。",
+        "risk_note": "若這波反彈後 AI 硬體估值本益比上限被鎖住（難再回到 30–50 倍），上檔空間會較受限。",
+        "quote_excerpt": "做鏟子的公司產能沒問題、基數依然龐大，只要融資問題解決，供應鏈仍有反攻機會。",
+        "tags": [
+          "做鏟子",
+          "產能無虞",
+          "估值上限"
+        ]
+      },
+      {
+        "symbol": "SECTOR:CYBERSEC",
+        "display_code": "資安",
+        "name": "資安概念族群 (美股與台股)",
+        "market": "SECTOR",
+        "sector": "資安軟體與硬體",
+        "stance": "cautious",
+        "conviction": 4,
+        "summary": "近期強勢部分源於資金避險躲入，性質類似疫情期間的口罩股，一旦大盤回穩容易面臨獲利提款。",
+        "fundamentals_note": "在盤勢震盪期具備防禦資金停泊效應，但短線漲幅包含相當比例的避險情緒溢價。",
+        "risk_note": "當市場風險偏好回升、資金回流主線成長股時，避險題材股容易出現快速抽資回檔。",
+        "quote_excerpt": "資安股近期很強有一部分是資金避險躲進去，就像疫情期間的口罩股，盤面回穩就會被提款。",
+        "tags": [
+          "偽避風港警訊",
+          "口罩股類比",
+          "提款風險"
+        ]
+      },
+      {
+        "symbol": "2412.TW",
+        "display_code": "2412",
+        "name": "中華電",
+        "market": "TW",
+        "sector": "電信與防禦股",
+        "stance": "cautious",
+        "conviction": 3,
+        "summary": "提醒投資人切勿因盤勢恐慌而盲目買滿中華電信或「不受 AI 影響」標的；個人僅因台股可投標的減少而少量配置電信與博弈防禦部位。",
+        "fundamentals_note": "電信股具穩定現金流與低波動防禦屬性，適合作為資產配置一環而非恐慌下的全押避風港。",
+        "risk_note": "在恐慌底部全數轉進防禦股，往往容易錯過後續成長主線反彈的機會成本。",
+        "quote_excerpt": "不要因為害怕，就去盲目買滿中華電信，或是滿手宣稱不受 AI 影響的股票。",
+        "tags": [
+          "防禦配置",
+          "避開恐慌全押",
+          "電信股"
+        ]
+      },
+      {
+        "symbol": "SECTOR:TW_SMALL_CAP",
+        "display_code": "台股中小型",
+        "name": "台股中小型股 (市值百億以下)",
+        "market": "TW",
+        "sector": "台股中小型族群",
+        "stance": "cautious",
+        "conviction": 4,
+        "summary": "面臨嚴重流動性困境：賣壓雖已不大，但因機構淨值受限、ETF 抽資與造市不積極導致「有價無買盤」，少數賣單即可砸盤。",
+        "fundamentals_note": "部分超跌小型股估值已便宜（個人亦有認養放著），但籌碼與造市流動性恢復需要時間。",
+        "risk_note": "在量能萎縮與流動性不足期間，切忌重倉或開槓桿介入低流動性小型股，避免進出受阻。",
+        "quote_excerpt": "許多中小型股賣壓其實不大，但因為沒有買盤、造市不積極，兩三個人丟一張就能把盤砸掉。",
+        "tags": [
+          "流動性困境",
+          "無量下跌",
+          "風險控管"
+        ]
+      }
+    ]
   },
   {
     "video_id": "n0L3iqDL2jg",
