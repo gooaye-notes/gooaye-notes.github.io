@@ -3,13 +3,194 @@
     "video_id": "okDII8G-uvo",
     "episode_code": "EP724",
     "title": "EP724 | 🌧",
-    "subtitle": "最新發布集數（等待逐字稿或節目筆記解析）",
+    "subtitle": "2026 年度總結：一站式資安大平台、「用鏟子」應用變現與超跌老 AI 設備機會",
     "published_at": "2026-12-19T07:30:22+00:00",
     "published_date": "2026-12-19",
-    "duration_seconds": 3000,
-    "summary": "已由 GitHub Actions 自動偵測並收錄最新影片，可點擊連結前往觀看，或於 Actions 手動貼入節目筆記由 AI 萃取個股觀點。",
+    "duration_seconds": 3203,
+    "summary": "回顧 2026 年為極佳交易年，指 7 月與 11 月回檔多是追高槓桿者受創而非全面真股災；年底將部位調至中立水準。展望 2027 延續「從賣產值轉向用產值」主線，看好一站式資安統包平台與美股高變現軟體（Cloudflare、AppLovin、Palantir），並點出深殺後具預收款保護的「Stupid Cheap」老 AI／設備股機會，同時警示美國實體清單查核風險與機器人純題材內捲陷阱。",
     "market_tone": "震盪整理",
-    "mentions": []
+    "mentions": [
+      {
+        "symbol": "SECTOR:CYBERSEC",
+        "display_code": "資安",
+        "name": "資安概念族群 (美股與台股)",
+        "market": "SECTOR",
+        "sector": "資安軟體與硬體",
+        "stance": "bullish_fundamentals",
+        "conviction": 5,
+        "summary": "AI 駭客可全面掃描漏洞，過去「拼裝車」式零散防禦已失效，企業寧願多花錢買心安、轉向一站式（All-in-One）統包大平台。",
+        "fundamentals_note": "1Password、幣安等事件凸顯核心在工作流程與員工裝置權限納管不足；面對「用 AI 對抗 AI」的硬需求，具責任歸屬能力的一站式大廠受惠最深。",
+        "risk_note": "仍須留意短線情緒炒作溢價，聚焦具實質平台整合能力與企業續約率的一線龍頭。",
+        "quote_excerpt": "AI 能精準掃出企業所有漏洞，拼裝車式防禦已經不夠用，企業寧可多花錢找可歸責的一站式大平台。",
+        "tags": [
+          "一站式平台",
+          "AI 對抗 AI",
+          "硬需求"
+        ]
+      },
+      {
+        "symbol": "PANW",
+        "display_code": "PANW",
+        "name": "Palo Alto Networks",
+        "market": "US",
+        "sector": "資安軟體",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "一站式資安統包（Total Solution）核心代表，受惠於企業捨棄零散防護、集中採購大型平台趨勢。",
+        "fundamentals_note": "產品線橫跨網路、雲端與營運安全，符合企業希望單一供應商統包並降低資安責任風險的長期採購邏輯。",
+        "risk_note": "美股資安龍頭估值偏高，須留意大盤波動與總經利率變數。",
+        "quote_excerpt": "資安產業正在走向一站式統包平台的大趨勢，代表標的包含 PANW、CRWD、NET、OKTA、FTNT 與 ZS。",
+        "tags": [
+          "資安龍頭",
+          "統包趨勢",
+          "平台整合"
+        ]
+      },
+      {
+        "symbol": "CRWD",
+        "display_code": "CRWD",
+        "name": "CrowdStrike",
+        "market": "US",
+        "sector": "資安軟體",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "企業端點防禦與員工裝置納管代表，直接對應近期社交工程與假面試木馬攻擊暴露的企業痛點。",
+        "fundamentals_note": "端點防護與身分/工作流程監控屬剛性訂閱支出，在 AI 自動化攻擊升溫下具長期競爭優勢。",
+        "risk_note": "高本益比軟體股在市場回檔期仍具較高波動幅度。",
+        "quote_excerpt": "資安核心問題常在員工電腦未落實納管與權限控管，一站式平台大廠更具長期護城河。",
+        "tags": [
+          "端點資安",
+          "員工納管",
+          "剛性訂閱"
+        ]
+      },
+      {
+        "symbol": "NET",
+        "display_code": "NET",
+        "name": "Cloudflare",
+        "market": "US",
+        "sector": "雲端資安與 AI 軟體",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "同時站在「一站式資安」與美股「用鏟子（最快將 Token 轉成營收）」雙重主線的代表標的。",
+        "fundamentals_note": "結合邊緣網路安全與 AI 應用流量基礎設施，認同美股軟體相較硬體更易將 AI 算力直接轉化為商業營收。",
+        "risk_note": "估值彈性大，須控管部位避免在高點過度追價與使用槓桿。",
+        "quote_excerpt": "美股軟體如 Cloudflare、AppLovin、Palantir 能最快把 Token 轉換成營收，市場風向正轉向用鏟子的天下。",
+        "tags": [
+          "Token 變現",
+          "用鏟子",
+          "資安與邊緣"
+        ]
+      },
+      {
+        "symbol": "APP",
+        "display_code": "APP",
+        "name": "AppLovin",
+        "market": "US",
+        "sector": "AI 廣告與應用軟體",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "美股「用鏟子」應用端高變現代表，展現將 AI Token 快速轉化為實質營收與獲利的能力。",
+        "fundamentals_note": "相較純賣故事的概念股，真正能長久的應用端必須能創造可驗證的商業變現與獲利數字。",
+        "risk_note": "應用端股價波動劇烈，須搭配停損停利與整體資金風控。",
+        "quote_excerpt": "真正能長久的東西必須要能帶來實質的營收與獲利，美股軟體端變現速度明顯領先。",
+        "tags": [
+          "用鏟子",
+          "高變現效率",
+          "AI 應用"
+        ]
+      },
+      {
+        "symbol": "PLTR",
+        "display_code": "PLTR",
+        "name": "Palantir Technologies",
+        "market": "US",
+        "sector": "AI 企業軟體與整合",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "延續 EP711 強勁印象，再次獲點名為美股「用鏟子」軟體端最快把 AI Token 轉成營收的代表之一。",
+        "fundamentals_note": "企業導入 AI 走向實際商業產出階段，具備系統整合與實質訂單護城河的軟體大廠佔據先機。",
+        "risk_note": "市場共識與估值倍數均高，宏觀逆風來臨時回撤空間不容小覷。",
+        "quote_excerpt": "認同 Cloudflare、AppLovin、Palantir 這類美股軟體能最快將 Token 轉成營收，符合用鏟子主線。",
+        "tags": [
+          "Token 變現",
+          "用鏟子主線",
+          "企業 AI"
+        ]
+      },
+      {
+        "symbol": "SECTOR:TW_EQUIP",
+        "display_code": "台股設備股",
+        "name": "台股低本益比設備股",
+        "market": "TW",
+        "sector": "半導體與工業設備",
+        "stance": "watch",
+        "conviction": 4,
+        "summary": "歷經波段深殺後部分老 AI 與設備股進入「Stupid Cheap（便宜到誇張）」區間，若訂單與預收款未流失仍具中長線機會。",
+        "fundamentals_note": "類比 2022 年台積電腰斬後再創新高的案例，只要核心基本面、營收與預收款項保護仍在，拉回低谷並非價值投資墳墓。",
+        "risk_note": "須嚴格確認「基本面與訂單沒有消失」，並記住好公司與短線股價沒有絕對關係，需搭配宏觀趨勢判斷。",
+        "quote_excerpt": "經歷殺盤後部分老 AI 與設備股便宜到誇張，只要營收與預收款項還在，短線低谷反而是機會。",
+        "tags": [
+          "Stupid Cheap",
+          "預收款保護",
+          "老 AI 低谷"
+        ]
+      },
+      {
+        "symbol": "SECTOR:AI_HARDWARE",
+        "display_code": "AI 硬體",
+        "name": "AI 動能型硬體供應鏈",
+        "market": "SECTOR",
+        "sector": "AI 伺服器與零組件",
+        "stance": "watch",
+        "conviction": 4,
+        "summary": "2027 展望轉向「用產值」但硬體不會被放棄；惟須高度警覺美國擴大出口管制與實體清單帶來的供應鏈查核地雷。",
+        "fundamentals_note": "黑市高價印證高階算力稀缺，企業端難完全封殺，但部分台灣上市櫃公司若因租廠或客戶轉賣波及清單，將短暫衝擊營運與現金流。",
+        "risk_note": "地緣政治「貓抓老鼠」與查核停滯風險仍將反覆干擾股價；即便最終證明無辜，調查期間亦會壓抑估值。",
+        "quote_excerpt": "實體清單新增台灣上市櫃公司，就算最終無辜，查核過程也會對營運現金流與短線股價造成衝擊。",
+        "tags": [
+          "實體清單風險",
+          "出口管制",
+          "用產值過渡"
+        ]
+      },
+      {
+        "symbol": "SECTOR:NETWORKING",
+        "display_code": "網通/PQC",
+        "name": "網通硬體、Switch 與 PQC 後量子密碼族群",
+        "market": "SECTOR",
+        "sector": "網通設備與資安硬體",
+        "stance": "neutral",
+        "conviction": 3,
+        "summary": "不必把 PQC（後量子密碼）過度神話，網通 Switch 實質換機潮主因仍是老舊硬體屆齡，但台灣供應鏈仍具題材醞釀。",
+        "fundamentals_note": "摩根大通等金融巨頭將 PQC 導入時程提前至 2027，帶動市場關注網通與衛星運算結合資安硬體的換機需求。",
+        "risk_note": "短線題材先行成分居多，須區分實質企業硬體汰換訂單與純名詞炒作。",
+        "quote_excerpt": "不需要把 PQC 想得太神祕，真正會帶動網通與 Switch 換機潮的往往是老舊硬體到了必須更新的門檻。",
+        "tags": [
+          "PQC 後量子密碼",
+          "Switch 換機潮",
+          "題材醞釀"
+        ]
+      },
+      {
+        "symbol": "SECTOR:ROBOTICS",
+        "display_code": "機器人",
+        "name": "機器人概念族群",
+        "market": "SECTOR",
+        "sector": "自動化與機器人",
+        "stance": "cautious",
+        "conviction": 3,
+        "summary": "對機器人題材抱持觀望與問號態度，須防範提早漲完兌現下跌、中國供應鏈內捲傾銷與無實質營收陷阱。",
+        "fundamentals_note": "AI 雖能輔助設計畫圖，但仍無法取代實體打樣、驗證與庫存承擔，商業化兌現時程與毛利空間仍存在不確定性。",
+        "risk_note": "可能重演 2023–2024 部分族群提前炒作完、真正放量時股價反而重挫的劇本，且面臨中國同業價格戰壓力。",
+        "quote_excerpt": "機器人可能提前漲完等兌現反而下跌，且須提防中國供應鏈傾銷壓力與 AI 扛不了打樣庫存的無營收陷阱。",
+        "tags": [
+          "內捲傾銷風險",
+          "提前反應",
+          "審慎觀望"
+        ]
+      }
+    ]
   },
   {
     "video_id": "AsiyspX1-YI",
@@ -18,7 +199,7 @@
     "subtitle": "從「做鏟子」轉向「用鏟子」：開源模型崛起、台股應用股稀缺與偽避風港警訊",
     "published_at": "2026-12-16T08:41:13+00:00",
     "published_date": "2026-12-16",
-    "duration_seconds": 3000,
+    "duration_seconds": 3167,
     "summary": "剖析台股破底無量反彈與中小型股「賣壓不大卻無買盤」的流動性困境，並將總經環境比照 2018–2019 年 Fed 轉向節奏。核心產業觀點指出市場風向正從「做鏟子（硬體供應鏈）」轉往「用鏟子（軟體與應用端）」，美股應用標的豐富更具信心，同時警告勿因恐慌盲目躲進資安或電信等偽避風港。",
     "market_tone": "震盪整理",
     "mentions": [

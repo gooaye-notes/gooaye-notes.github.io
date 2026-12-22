@@ -91,7 +91,18 @@ jobs:
           else
             BASE_PATH="/$REPO_NAME"
           fi
-          NEXT_PUBLIC_STATIC_MODE=true NEXT_PUBLIC_BASE_PATH="$BASE_PATH" npm run build:pages
+          set +e
+          NEXT_PUBLIC_STATIC_MODE=true NEXT_PUBLIC_BASE_PATH="$BASE_PATH" npm run build:pages 2>&1 | tee /tmp/pages-build.log
+          BUILD_CODE=${PIPESTATUS[0]}
+          if [ "$BUILD_CODE" -ne 0 ]; then
+            {
+              echo "### Build static site failed (exit $BUILD_CODE)"
+              echo '```text'
+              tail -n 100 /tmp/pages-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$BUILD_CODE"
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
