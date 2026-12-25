@@ -90,9 +90,9 @@ describe('股癌研究筆記核心資料庫與解析測試', () => {
   it('應支援每日/單集時間軸查詢並按發布日期倒序排列', () => {
     const db = getDb();
     const episodes = queryEpisodesWithMentions({}, db);
-    assert.ok(episodes.length >= 17);
-    assert.equal(episodes[0].episode_code, 'EP724');
-    assert.equal(episodes[0].published_date, '2026-12-19');
+    assert.ok(episodes.length >= 18);
+    assert.equal(episodes[0].episode_code, 'EP725');
+    assert.equal(episodes[0].published_date, '2026-12-23');
     assert.ok(episodes[0].mentions.length >= 5);
 
     const filtered = queryEpisodesWithMentions({ q: 'Palantir' }, db);

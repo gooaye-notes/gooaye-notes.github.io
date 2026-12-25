@@ -3,13 +3,158 @@
     "video_id": "7eP65rtRN_8",
     "episode_code": "EP725",
     "title": "EP725 | 🍰",
-    "subtitle": "最新發布集數（等待逐字稿或節目筆記解析）",
+    "subtitle": "deClaude 抵制潮考驗純模型商護城河；鳥盤資金聚焦資安傳導網通晶片與衛星追高風險",
     "published_at": "2026-12-23T08:30:39+00:00",
     "published_date": "2026-12-23",
-    "duration_seconds": 3000,
-    "summary": "已由 GitHub Actions 自動偵測並收錄最新影片，可點擊連結前往觀看，或於 Actions 手動貼入節目筆記由 AI 萃取個股觀點。",
+    "duration_seconds": 3041,
+    "summary": "解析美國社群「deClaude」退訂風潮對 Anthropic 年底 ARR 目標的衝擊，直言純做模型的 Frontier Labs 算力受制於人、護城河有限且是在「刀口上賺錢」，未來更看好「垂直整合＋領域知識」應用；盤面於年底震盪「鳥盤」中多頭選項有限，資金急湧衛星、資安與網通，完整拆解「企業資安→資服 SI→網通 CPE→上游網通晶片（Marvell、瑞昱、達發）」傳導鏈，並提醒衛星短線飆漲後籌碼不穩切忌盲目追高。",
     "market_tone": "震盪整理",
-    "mentions": []
+    "mentions": [
+      {
+        "symbol": "ANTHROPIC",
+        "display_code": "Anthropic",
+        "name": "Anthropic（Claude）",
+        "market": "US",
+        "sector": "AI 前沿模型",
+        "stance": "cautious",
+        "conviction": 4,
+        "summary": "美國社群掀起「deClaude」抵制與取消訂閱潮，市場擔憂其年底 ARR（90–95B 甚至 100B+）目標面臨下修落空風險；主委亦停訂 Claude 轉用 Grok，對純模型廠長線信仰轉保守。",
+        "fundamentals_note": "純模型實驗室算力掌握在他人手中、毛利受定價壓迫且須持續擴大資本支出；因不參與會錯失 AI 大盤 Beta 值而保留部位，但改採嚴格移動停利，期盼產業走向平滑權力轉移與開源模型並進。",
+        "risk_note": "模型遷移門檻低且輿論與訂閱流失直接影響高估值預期，若單一頂尖實驗室出事恐拖累高度綁定 AI 的大盤。",
+        "quote_excerpt": "Frontier Labs 其實是在刀口上賺錢，算力在別人手上、護城河不明顯；信仰降很低但設好嚴格移動停利。",
+        "tags": [
+          "deClaude",
+          "ARR 風險",
+          "移動停利"
+        ]
+      },
+      {
+        "symbol": "SECTOR:SOFTWARE",
+        "display_code": "AI 軟體",
+        "name": "AI 軟體與垂直應用族群",
+        "market": "SECTOR",
+        "sector": "企業軟體與雲端",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "相較純模型軍備競賽的同業內捲，具備「垂直整合能力＋Domain Knowledge（領域知識）」的應用軟體更具深厚護城河。",
+        "fundamentals_note": "選定特定垂直領域打深、累積用戶信賴與專有資料庫的企業，才能在底層模型快速迭代甚至開源化過程中留住定價權與長線價值。",
+        "risk_note": "缺乏垂直資料壁壘、僅靠套殼或單純演算法的純軟體公司仍面臨被取代的競爭壓力。",
+        "quote_excerpt": "真正走得長遠的是具備垂直整合能力加上 Domain Knowledge 的企業，而不是只拼底層模型的軍備競賽。",
+        "tags": [
+          "垂直整合",
+          "領域知識",
+          "護城河"
+        ]
+      },
+      {
+        "symbol": "SECTOR:CYBERSEC",
+        "display_code": "資安",
+        "name": "資安概念族群 (美股與台股)",
+        "market": "SECTOR",
+        "sector": "資安軟體與硬體",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "年底震盪「鳥盤」中少數獲資金集中的主流板塊；企業與金融機構資安事件頻傳，推動資安防護與標案加密規格實質升級。",
+        "fundamentals_note": "企業優先找資服／SI 業者強化防護並升級辦公筆電、Wi-Fi 與交換器，標案逐步要求支援 AES-256、PQC（後量子密碼學）等高階加密防護標準。",
+        "risk_note": "盤面多頭選項少導致題材資金擁擠，須留意籌碼凌亂與短線追高波動。",
+        "quote_excerpt": "企業與銀行資安事件接連發生，先找資服 SI 補強防護，進一步要求標案與設備符合強固加密標準。",
+        "tags": [
+          "資服 SI",
+          "PQC 加密",
+          "盤面主流"
+        ]
+      },
+      {
+        "symbol": "SECTOR:NETWORKING",
+        "display_code": "網通",
+        "name": "網通設備與晶片族群",
+        "market": "SECTOR",
+        "sector": "網通與寬頻設備",
+        "stance": "watch",
+        "conviction": 4,
+        "summary": "資安需求沿「企業→資服 SI→網通 CPE／小型基地台→上游晶片」傳導，搭配 Wi-Fi 7／Wi-Fi 8 與加密規格升級，成為資金追捧焦點。",
+        "fundamentals_note": "當下游網通廠庫存去化到一定水位後，換機與標案需求將向上游晶片端啟動拉貨潮。",
+        "risk_note": "轉述美系從業人員看法，認為部分規格升級屬常態演進、市場想像力偏豐富，操作忌追高殺低。",
+        "quote_excerpt": "資安傳導到網通 CPE 與小型基地台，庫存去化後上游晶片迎來拉貨聯想，Wi-Fi 7／8 與加密升級成焦點。",
+        "tags": [
+          "Wi-Fi 7/8",
+          "CPE 換機",
+          "庫存去化"
+        ]
+      },
+      {
+        "symbol": "MRVL",
+        "display_code": "MRVL",
+        "name": "Marvell Technology（美威）",
+        "market": "US",
+        "sector": "網通與高速傳輸晶片",
+        "stance": "watch",
+        "conviction": 3,
+        "summary": "美股上游網通晶片代表標的，在資安帶動企業網路設備升級與庫存回補的推論鏈中被列為觀察焦點。",
+        "fundamentals_note": "受惠企業端網路架構升級與高速傳輸需求，隨網通廠庫存調整完畢具備拉貨想像空間。",
+        "risk_note": "業內人士提醒此波多屬常態規格升級而非爆發性劇變，須提防短線題材過熱後的回吐。",
+        "quote_excerpt": "網通晶片拉貨傳導鏈在美股會看 Marvell，但業內認為市場想像力有時過於豐富，仍要留意節奏。",
+        "tags": [
+          "網通晶片",
+          "美股代表",
+          "傳導鏈"
+        ]
+      },
+      {
+        "symbol": "2379.TW",
+        "display_code": "2379 瑞昱",
+        "name": "瑞昱（Realtek）",
+        "market": "TW",
+        "sector": "網通與 Wi-Fi 晶片",
+        "stance": "watch",
+        "conviction": 3,
+        "summary": "台股資金點火的網通晶片主力標的，受惠 Wi-Fi 7／Wi-Fi 8 滲透與企業資安換機傳導題材。",
+        "fundamentals_note": "下游網通廠庫存去化後，搭配 Wi-Fi 與加密韌體升級需求，成為內資於鳥盤中快速鎖定的網通晶片受惠股。",
+        "risk_note": "震盪盤中資金集中且進出極快，籌碼穩定度偏低，切忌在急拉時盲目追價。",
+        "quote_excerpt": "上游網通晶片拉貨聯想在台股資金點火瑞昱、達發，搭上 Wi-Fi 7／8 與加密規格升級題材。",
+        "tags": [
+          "Wi-Fi 7",
+          "台股網通晶片",
+          "資金點火"
+        ]
+      },
+      {
+        "symbol": "6526.TW",
+        "display_code": "6526 達發",
+        "name": "達發（Airoha）",
+        "market": "TW",
+        "sector": "固網寬頻與網通晶片",
+        "stance": "watch",
+        "conviction": 3,
+        "summary": "市場聯想其 50G PON 方案支援 AES-256 加密規格，同時卡位網通升級與資安防護雙題材而獲資金追捧。",
+        "fundamentals_note": "固網寬頻與光纖接入規格演進結合加密需求，使其成為這波資安轉網通晶片傳導鏈中的熱門標的。",
+        "risk_note": "美系業內提醒規格升級偏向常態演進，若純因題材想像急漲須注意籌碼換手與回檔風險。",
+        "quote_excerpt": "市場聯想達發 50G PON 支援 AES-256 加密可搭上資安與網通升級題材，但追價要留意籌碼風險。",
+        "tags": [
+          "50G PON",
+          "AES-256",
+          "資安聯想"
+        ]
+      },
+      {
+        "symbol": "SECTOR:SATELLITE",
+        "display_code": "衛星",
+        "name": "低軌衛星與航太通訊族群",
+        "market": "SECTOR",
+        "sector": "低軌衛星與通訊",
+        "stance": "cautious",
+        "conviction": 4,
+        "summary": "屬於優質中長線故事、長遠具備持有意願，但短線急漲三至五根後不建議盲目追高。",
+        "fundamentals_note": "低軌衛星長線成長故事扎實，但市場喊出的 2028、2029 年酬載（Payload）數字實際落地進度未必如預期快。",
+        "risk_note": "鳥盤環境下題材股籌碼極不穩定，出現連續跳空漲停時務必提防隨之而來的劇烈回檔風險。",
+        "quote_excerpt": "衛星是很好的中長線故事，但 2028、2029 payload 落地沒那麼快，飆三五根後不會去盲目追高。",
+        "tags": [
+          "中長線題材",
+          "短線過熱",
+          "忌追高"
+        ]
+      }
+    ]
   },
   {
     "video_id": "okDII8G-uvo",
