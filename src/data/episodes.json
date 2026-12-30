@@ -1,5 +1,198 @@
 [
   {
+    "video_id": "ibQMW54MGik",
+    "episode_code": "EP727",
+    "title": "EP727 | 🏈",
+    "subtitle": "修正 2028 年成長斜率而非 AI 泡沫；載板設備未見砍單、散熱本益比回落與 EDA 錯殺解析",
+    "published_at": "2026-12-30T08:45:05+00:00",
+    "published_date": "2026-12-30",
+    "duration_seconds": 3061,
+    "summary": "於西班牙假期期間錄製，將本波市場回檔定調為對「2028 年成長斜率」的預先修正，而非 AI 泡沫破裂；指出近期雖有港資與中資放空台股，但台股基本面數字亮眼且倍數未過度誇張，操作上以技術面為防守，若未破底將往新波段與新題材布局，並重申勿開槓桿避免受迫性操作。產業面確認載板與設備廠法說會未見砍單、部分產能已鎖至 2030 年；部分散熱股本益比殺到十幾倍具 PEG 吸引力；提醒漲價元件常一波交代完且 SSD 價格仍走低，並剖析 Cadence、Synopsys 大跌實為美國對中管制利空下的錯殺（短線與 Broadcom 同先觀望），另於 Q&A 回應對 RFID 的長期追蹤看法。",
+    "market_tone": "震盪整理",
+    "mentions": [
+      {
+        "symbol": "SECTOR:INDEX_ETF",
+        "display_code": "大盤指數",
+        "name": "美股 / 台股大盤市值型指數 ETF",
+        "market": "SECTOR",
+        "sector": "指數投資",
+        "stance": "neutral",
+        "conviction": 5,
+        "summary": "定調這波拉回為市場下修 2028 年成長斜率而非 AI 泡沫；台股雖遭港中資放空但基本面數字漂亮，以技術面作為防守基準。",
+        "fundamentals_note": "海外研調機構先前將數字預估極高，即使歷經二次下修仍屬樂觀區間；只要企業能實際開出獲利成績，即使本益比回不到昔日高點，股價仍會跟隨基本面走升，僅需適度調降預期報酬率。若未破底將準備往新波段布局。",
+        "risk_note": "若大盤再度破底須重新檢視劇本；再次提醒槓桿是雙面刃，投資最重要的是避免斷頭等受迫性出場操作。",
+        "quote_excerpt": "這波修正比較像是在下修 2028 年的成長斜率，先不扯 AI 泡沫；用技術面當防守，最重要的還是不要被斷頭或受迫操作。",
+        "tags": [
+          "2028 斜率修正",
+          "技術面防守",
+          "拒用槓桿"
+        ]
+      },
+      {
+        "symbol": "SECTOR:TW_EQUIP",
+        "display_code": "台股設備股",
+        "name": "台股低本益比設備股",
+        "market": "TW",
+        "sector": "半導體與工業設備",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "載板與相關設備商法說會完全未聽到砍單聲音，甚至有產能已被客戶鎖到 2030 年並收取訂金，基本面扎實卻遭錯殺。",
+        "fundamentals_note": "檢視近期多場載板設備商法說會，下游訂單與設備拉貨維持穩健，預收訂金與長單能見度延伸至 2030 年，顯示長線資本支出與擴產需求並未反轉。",
+        "risk_note": "市場情緒修正期間，基本面優異的設備股仍會隨大盤系統性殺盤出現股價波動，須留意進場節奏與部位控管。",
+        "quote_excerpt": "看了幾家載板設備商的法說會，完全沒有聽到砍單的聲音，甚至有公司產能被鎖到 2030 年且已收訂金，股價卻一樣被殺。",
+        "tags": [
+          "載板設備",
+          "未見砍單",
+          "長單鎖產能"
+        ]
+      },
+      {
+        "symbol": "SECTOR:OPTICAL_COOLING",
+        "display_code": "光通訊/散熱",
+        "name": "光通訊、先進散熱與 CCL 族群",
+        "market": "SECTOR",
+        "sector": "AI 高速傳輸與散熱",
+        "stance": "bullish_fundamentals",
+        "conviction": 4,
+        "summary": "部分散熱廠歷經殺盤後本益比已降至十幾倍，搭配未來高成長率，以 PEG（本益成長比）衡量已落入極具吸引力的便宜區間。",
+        "fundamentals_note": "相較僅靠缺貨漲價的短線題材，受惠於規格升級與單機「用量增加」的散熱供應鏈具備長期基本面支撐，估值下修後性價比大幅浮現。",
+        "risk_note": "挑選時須嚴格分辨究竟是受惠結構性用量提升，還是純屬短期漲價效應，避免誤判成長持續性。",
+        "quote_excerpt": "部分散熱廠被殺到十幾倍本益比，搭配後面出色的成長率，用 PEG 來看已經掉到非常便宜的位置。",
+        "tags": [
+          "十幾倍本益比",
+          "PEG 便宜",
+          "用量增加"
+        ]
+      },
+      {
+        "symbol": "SECTOR:AI_HARDWARE",
+        "display_code": "AI 硬體",
+        "name": "AI 動能型硬體供應鏈",
+        "market": "SECTOR",
+        "sector": "AI 伺服器與零組件",
+        "stance": "cautious",
+        "conviction": 3,
+        "summary": "漲價元件題材（如部分被動元件）雖仍有價格支撐，但往往「一波就交代完」，切忌在行情尾聲才盲目追價。",
+        "fundamentals_note": "市場針對純粹靠漲價推升毛利與獲利的零組件往往會快速反應完畢，真正能走得長遠的標的仍須仰賴結構性需求與扎實基本面。",
+        "risk_note": "漲價概念股波動快速，若在共識最高、題材一波走完後才追買，極易面臨回檔修正與套牢壓力。",
+        "quote_excerpt": "漲價元件這類題材通常一波就會交代完，如果後面單純跟著漲價故事去追買，反而容易面臨虧損壓力。",
+        "tags": [
+          "漲價元件",
+          "被動元件",
+          "一波流風險"
+        ]
+      },
+      {
+        "symbol": "SECTOR:MEMORY",
+        "display_code": "記憶體",
+        "name": "記憶體族群 (HBM / DRAM / NAND)",
+        "market": "SECTOR",
+        "sector": "半導體記憶體",
+        "stance": "cautious",
+        "conviction": 3,
+        "summary": "與部分仍在漲價的電子元件不同，目前觀察到 SSD（固態硬碟）報價仍在持續往下走，顯示儲存端供需尚未全面轉強。",
+        "fundamentals_note": "NAND 相關終端 SSD 報價持續承壓下行，投資人檢視記憶體與零組件報價循環時須區分不同次產品的價格趨勢。",
+        "risk_note": "若終端需求復甦不如預期，報價續跌將壓抑相關模組與晶片廠的獲利表現。",
+        "quote_excerpt": "市場上仍有部分漲價元件在動，但相對來看 SSD 的價格目前仍然在往下掉。",
+        "tags": [
+          "SSD 跌價",
+          "報價分歧",
+          "NAND"
+        ]
+      },
+      {
+        "symbol": "CDNS",
+        "display_code": "CDNS",
+        "name": "Cadence Design Systems",
+        "market": "US",
+        "sector": "EDA 電子設計自動化軟體",
+        "stance": "neutral",
+        "conviction": 4,
+        "summary": "單日重挫十幾％偏向政策利空下的錯殺與過度反應，短線操作建議先觀望。",
+        "fundamentals_note": "市場第一時間將重挫歸咎於 AI 疑慮，但真正導火線是美國國會以 331 比 0 通過對中晶片管制新規定；Cadence 約有一至兩成營收曝險於中國市場而首當其衝。",
+        "risk_note": "除了對中出口管制衝擊一至兩成營收外，長期亦須追蹤 AI Agent 是否壓縮 EDA「人頭授權（Seat-based）」商業模式的市場疑慮。",
+        "quote_excerpt": "Cadence 一天跌掉十幾％，真正關鍵是美國國會 331 比 0 通過對中管制，而非單純 AI 泡沫，這波比較偏向錯殺，但先觀望。",
+        "tags": [
+          "EDA 軟體",
+          "對中管制",
+          "利空錯殺"
+        ]
+      },
+      {
+        "symbol": "SNPS",
+        "display_code": "SNPS",
+        "name": "Synopsys",
+        "market": "US",
+        "sector": "EDA 電子設計自動化軟體",
+        "stance": "neutral",
+        "conviction": 4,
+        "summary": "隨同業重挫近 10%，但未完成訂單剛創新高且明年指引高於今年，基本面穩健、屬過度反應，短線先觀望。",
+        "fundamentals_note": "Synopsys 約一成營收來自中國而受美國國會對中管制消息拖累；惟公司未完成訂單（Backlog）剛創歷史新高，且對明年度財測指引仍高於今年，剛性需求並未轉壞。",
+        "risk_note": "須持續留意美中半導體軟體出口管制細則落實，以及 AI Agent 自動化對未來授權數成長的潛在長線影響。",
+        "quote_excerpt": "Synopsys 約一成營收在中國，但未完成訂單剛創新高、明年指引也比今年高，這波大跌偏向過度反應的錯殺。",
+        "tags": [
+          "Backlog 新高",
+          "對中管制",
+          "財測穩健"
+        ]
+      },
+      {
+        "symbol": "AVGO",
+        "display_code": "AVGO",
+        "name": "Broadcom（博通）",
+        "market": "US",
+        "sector": "AI 客製化晶片與網通",
+        "stance": "neutral",
+        "conviction": 3,
+        "summary": "分享先前原以為套牢且未賣出的 Broadcom 後續股價重返 400 美元附近，現階段對其走勢暫採觀望態度。",
+        "fundamentals_note": "作為大型 AI 與網通晶片指標股，在市場重新定價 2028 年成長斜率期間承受籌碼震盪，但長線基本面未因短線波動而瓦解。",
+        "risk_note": "權值半導體在成長預期調整期波動較大，短線雜音仍多，宜先觀望等待更明確節奏訊號。",
+        "quote_excerpt": "先前還以為被套在 Broadcom，結果中間沒賣後來也回到 400 塊左右；現階段同樣先觀望。",
+        "tags": [
+          "持股經驗",
+          "重返 400 美元",
+          "先觀望"
+        ]
+      },
+      {
+        "symbol": "SECTOR:ROBOTICS",
+        "display_code": "機器人",
+        "name": "機器人概念族群",
+        "market": "SECTOR",
+        "sector": "自動化與機器人",
+        "stance": "watch",
+        "conviction": 3,
+        "summary": "隨 Agentic AI 運作推進與數千台機器人陸續進入市場，資金輪動下可能提前炒作四、五年後才放量的新題材故事。",
+        "fundamentals_note": "在既有主流板塊進入估值修正與獲利檢視後，市場資金消耗快速，往往會尋找結合 Agentic AI 與實體機器人落地的新長線想像空間。",
+        "risk_note": "四、五年後才實質放量的題材股多半先走估值與故事夢，基本面數字尚未跟上前易隨市場風險偏好劇烈波動。",
+        "quote_excerpt": "隨著 Agentic AI 順利運作、幾千台機器人開始進入市場，資金可能會直接轉向炒作四、五年後才真正放量的新故事。",
+        "tags": [
+          "Agentic AI",
+          "新題材萌芽",
+          "長線故事"
+        ]
+      },
+      {
+        "symbol": "SECTOR:RFID",
+        "display_code": "RFID",
+        "name": "RFID 追蹤與電子標籤族群",
+        "market": "SECTOR",
+        "sector": "物聯網與供應鏈追蹤",
+        "stance": "watch",
+        "conviction": 3,
+        "summary": "Q&A 談及一直有在關注 RFID，認為具備產業潛力且相對不怕 AI 砍單，但消費電子應用股價節奏較難掌握。",
+        "fundamentals_note": "RFID 在零售物流與工業資產追蹤持續滲透，且受 AI 資本支出砍單傳聞直接波及的程度相對較低。",
+        "risk_note": "消費電子相關應用受景氣與客戶庫存影響大、股價不容易掌握，而應用於伺服器追蹤目前仍較偏向題材面聯想。",
+        "quote_excerpt": "RFID 一直有在關注也覺得有機會、相對不怕 AI 砍單，不過消費電子相關股價較難掌握，伺服器追蹤則偏題材面。",
+        "tags": [
+          "Q&A 焦點",
+          "消費電子波動",
+          "伺服器追蹤題材"
+        ]
+      }
+    ]
+  },
+  {
     "video_id": "WmJdcyST3Kg",
     "episode_code": "EP726",
     "title": "EP726 | 🎄",

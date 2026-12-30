@@ -47,7 +47,7 @@ describe('股癌研究筆記核心資料庫與解析測試', () => {
     const stats = getDashboardStats(db);
     assert.equal(stats.total_episodes, first.episodesInserted);
     assert.equal(stats.analyzed_episodes, first.episodesInserted);
-    assert.ok((stats.latest_episode_date || '') >= '2026-12-16');
+    assert.ok((stats.latest_episode_date || '') >= '2026-12-30');
     assert.equal(stats.earliest_episode_date, '2026-10-24');
 
     const runs = getRecentSyncRuns(5, db);
@@ -90,10 +90,10 @@ describe('股癌研究筆記核心資料庫與解析測試', () => {
   it('應支援每日/單集時間軸查詢並按發布日期倒序排列', () => {
     const db = getDb();
     const episodes = queryEpisodesWithMentions({}, db);
-    assert.ok(episodes.length >= 19);
-    assert.equal(episodes[0].episode_code, 'EP726');
-    assert.equal(episodes[0].published_date, '2026-12-26');
-    assert.ok(episodes[0].mentions.length >= 5);
+    assert.ok(episodes.length >= 20);
+    assert.equal(episodes[0].episode_code, 'EP727');
+    assert.equal(episodes[0].published_date, '2026-12-30');
+    assert.ok(episodes[0].mentions.length >= 8);
 
     const filtered = queryEpisodesWithMentions({ q: 'Palantir' }, db);
     assert.ok(filtered.length >= 2);
